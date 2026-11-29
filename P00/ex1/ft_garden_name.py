@@ -1,0 +1,17 @@
+# *************************************************************************** #
+#                                                                             #
+#                                                         :::      ::::::::   #
+#    ft_garden_name.py                                  :+:      :+:    :+:   #
+#                                                     +:+ +:+         +:+     #
+#    By: gabrlee <gabrlee@student.42singapore.sg    +#+  +:+       +#+        #
+#                                                 +#+#+#+#+#+   +#+           #
+#    Created: 2026/11/29 09:48:16 by gabrlee           #+#    #+#             #
+#    Updated: 2026/11/29 10:04:58 by gabrlee          ###   ########.fr       #
+#                                                                             #
+# *************************************************************************** #
+
+
+def ft_garden_name() -> None:
+    name = input("Enter garden name: ")
+    print(f"Garden: {name}")
+    print("Status: Growing well!")
