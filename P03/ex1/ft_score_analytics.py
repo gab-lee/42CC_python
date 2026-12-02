@@ -7,7 +7,7 @@
 #   By: gabrlee <gabrlee@student.42singapore.sg>     +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/01 10:22:46 by gabrlee             #+#    #+#            #
-#   Updated: 2026/12/01 11:35:59 by gabrlee            ###   ########.fr      #
+#   Updated: 2026/12/02 15:10:25 by gabrlee            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -46,7 +46,7 @@ def summary_scores(scores: list[int]):
     print(f"Average score: {total_scores/n_players}")
     print(f"High score: {max(scores)}")
     print(f"Low score: {min(scores)}")
-    print(f"Score range: {max(scores) - min(scores)}")
+    print(f"Score range: {max(scores) - min(scores)}\n")
 
 
 if __name__ == "__main__":
