@@ -7,11 +7,12 @@
 #   By: gabrlee <gabrlee@student.42singapore.sg>     +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/01 10:23:02 by gabrlee             #+#    #+#            #
-#   Updated: 2026/12/02 16:31:34 by gabrlee            ###   ########.fr      #
+#   Updated: 2026/12/02 16:32:36 by gabrlee            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import math
+
 
 def get_player_pos():
     inputs = [0, 0]
