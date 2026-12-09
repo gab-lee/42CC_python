@@ -22,17 +22,17 @@ class GardenError(Exception):
 
 
 class PlantError(GardenError):
-    def __init__(self, plant: Plant):
+    def __init__(self, plant: Plant) -> None:
         self.plant = plant
         super().__init__(f"The {plant.name} plant is wilting!")
 
 
 class WaterError(GardenError):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__("Not Enough water in the tank!")
 
 
-def test_custom_errors():
+def test_custom_errors() -> None:
     print("\nTesting PlantError...")
     try:
         tomato = Plant("tomato", "wilting")

@@ -16,18 +16,18 @@ class GardenError(Exception):
 
 
 class PlantError(GardenError):
-    def __init__(self, plant_name: str):
+    def __init__(self, plant_name: str) -> None:
         self.plant_name = plant_name
         super().__init__(f"Invalid plant name to water:{plant_name!r}")
 
 
-def water_plant(plant_name: str):
+def water_plant(plant_name: str) -> None:
     if (not plant_name[:1].isupper()):
         raise PlantError(plant_name)
     print(f"Watering {plant_name}: [OK]")
 
 
-def test_watering_system(case: int):
+def test_watering_system(case: int) -> None:
     if (case == 0):
         print("\nTesting valid plants...")
         plants = ["Tomato", "Lettuce", "Carrots"]

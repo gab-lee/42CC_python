@@ -11,7 +11,10 @@
 #                                                                             #
 # ########################################################################### #
 
-def garden_operations(operation_number):
+from typing import Any
+
+
+def garden_operations(operation_number: int) -> Any:
     try:
         if (operation_number == 0):
             return int("abc")
@@ -21,7 +24,7 @@ def garden_operations(operation_number):
             with open("/non/existent/file") as f:
                 f.read()
         elif (operation_number == 3):
-            return ("hello" + 42)
+            return ("hello" + 42)  # type: ignore[operator]
     except ValueError as e:
         print(f"Caught ValueError: {e}")
     except ZeroDivisionError as e:
@@ -35,7 +38,7 @@ def garden_operations(operation_number):
     return ()
 
 
-def test_error_types():
+def test_error_types() -> None:
     for i in range(5):
         print(f"Testing operation {i}...")
         garden_operations(i)
