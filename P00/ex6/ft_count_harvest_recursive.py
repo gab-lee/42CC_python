@@ -17,7 +17,7 @@ def ft_count_harvest_recursive() -> None:
 
 
 def helper(days: int, harvest: int) -> None:
-    if (days == harvest):
+    if (days >= harvest):
         print("Harvest time!")
     else:
         print(f"Day {days + 1}")
