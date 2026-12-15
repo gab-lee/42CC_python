@@ -36,7 +36,7 @@ class Garden:
 
     def add(self, plant: Plant) -> None:
         self.plants.append(plant)
-        print("Created: ", end="") 
+        print("Created: ", end="")
         plant.show()
 
 
