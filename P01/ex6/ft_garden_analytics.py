@@ -91,5 +91,43 @@ class Seed(Flower):
         super().__init__(name, height_cm, age_days, color)
 
 
+def test_garden_analytics() -> None:
+    print("=== Check year-old")
+    # print the two "Is 30/400 days more than a year? -> ..." lines
+    # using your static method
+
+    print("\n=== Flower")
+    rose = Flower("rose", 15, 10)
+    rose.show()
+    print("[statistics for Rose]")
+    # rose stats
+    print("[asking the rose to grow and bloom]")
+    # rose.grow(...), rose.bloom(), rose.show()
+    print("[statistics for Rose]")
+    # rose stats
+
+    print("\n=== Tree")
+    # create oak, oak.show()
+    print("[statistics for Oak]")
+    # oak stats
+    print("[asking the oak to produce shade]")
+    # oak.produce_shade()
+    print("[statistics for Oak]")
+    # oak stats
+
+    print("\n=== Seed")
+    # create sunflower, sunflower.show()
+    print("[make sunflower grow, age and bloom]")
+    # sunflower.grow(...), .age(...), .bloom(), .show()
+    print("[statistics for Sunflower]")
+    # sunflower stats
+
+    print("\n=== Anonymous")
+    # create the unknown plant (class method), show()
+    print("[statistics for Unknown plant]")
+    # unknown plant stats
+
+
 if __name__ == "__main__":
-    pass
+    print("=== Garden statistics ===")
+    test_garden_analytics()
