@@ -20,7 +20,7 @@ class Plant:
         self.age = age
 
     def show(self) -> None:
-        print(f"{self.name}.capitalize(): "
+        print(f"{self.name.capitalize()}: "
               f"{self.height}cm, {self.age} days old")
 
 
