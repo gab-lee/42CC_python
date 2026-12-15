@@ -33,13 +33,13 @@ class Plant:
 if __name__ == "__main__":
     days = 7
     growth = 0.8
-    rose = Plant("Rose", 25, 30)
+    rose = Plant("Rose", 25.0, 30)
     h_0 = rose.height
     print("=== Garden Plant Growth ===")
     rose.show()
     for day in range(days):
         rose.grow(growth)
         rose.age(1)
-        print(f"=== Day {day} ===")
+        print(f"=== Day {day + 1} ===")
         rose.show()
     print(f"Growth this week: {round(rose.height - h_0, 1)}cm")
