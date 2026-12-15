@@ -16,12 +16,15 @@
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
-        self._height = float(height)
-        self._days = age
+        self._height = 0.0
+        self._days = 0
+        self.set_height(height)
+        self.set_age(age)
 
     def set_height(self, height: float) -> None:
         if (height < 0):
-            print(f"{self._name.capitalize()}: Error, height can't be negative")
+            print(f"{self._name.capitalize()}: "
+                  "Error, height can't be negative")
             print("Height update rejected")
             return
         self._height = float(height)
@@ -29,7 +32,7 @@ class Plant:
 
     def set_age(self, age: int) -> None:
         if (age < 0):
-            print(f"{self._name}: Error, age can't be negative")
+            print(f"{self._name.capitalize()}: Error, age can't be negative")
             print("Age update rejected")
             return
         self._days = age
@@ -54,12 +57,15 @@ class Plant:
 
 if __name__ == "__main__":
     print("=== Garden Security System ===")
-    rose = Plant("rose", 25.0, 30)
+    rose = Plant("rose", 25, 30)
     print("Plant created: ", end="")
     rose.show()
-    rose.set_height(25.0)
+    print("")
+    rose.set_height(25)
     rose.set_age(30)
+    print("")
     rose.set_height(-1)
     rose.set_age(-2)
+    print("")
     print("Current state: ", end="")
     rose.show()
