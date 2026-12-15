@@ -36,18 +36,15 @@ class Garden:
 
     def add(self, plant: Plant) -> None:
         self.plants.append(plant)
-
-    def show(self) -> None:
-        for plant in self.plants:
-            plant.show()
+        print("Created: ", end="") 
+        plant.show()
 
 
 if __name__ == "__main__":
     g = Garden()
+    print("=== Plant Factory Output ===")
     g.add(Plant("rose", 25.0, 30))
     g.add(Plant("oak", 200.0, 365))
     g.add(Plant("cactus", 5.0, 90))
     g.add(Plant("sunflower", 80.0, 45))
     g.add(Plant("fern", 15.0, 1200))
-    print("=== Plant Factory Output ===")
-    g.show()
