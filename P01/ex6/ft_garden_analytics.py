@@ -14,10 +14,21 @@
 
 
 class Plant:
+    class _Stats:
+        def __init__(self) -> None:
+            self._grow = 0
+            self._age = 0
+            self._show = 0
+
+        def display(self) -> None:
+            print(f"Stats: {self._grow} grow, "
+                  f"{self._age} age, {self._show} show")
+
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
         self._height = height
         self._days = age
+        self._stats = Plant._Stats()
 
     @staticmethod
     def isOlderOneYear(age: int) -> bool:
@@ -55,14 +66,17 @@ class Plant:
         return (self._days)
 
     def show(self) -> None:
+        self._stats._show += 1
         print(f"{self._name.capitalize()}: {self.get_height()}cm, "
               f"{self.get_age()} days old")
 
     def grow(self, len: float) -> None:
         self._height += len
+        self._stats._grow += 1
 
     def age(self, time: int) -> None:
         self._days += time
+        self._stats._age += 1
 
 
 class Flower(Plant):
@@ -74,58 +88,89 @@ class Flower(Plant):
 
     def bloom(self) -> None:
         self._bloom = 1
-        print(f"[asking the {self.get_name()} to bloom]")
 
     def show(self) -> None:
         super().show()
         print(f" Color: {self._color}")
         if (self._bloom == 1):
-            print(f" {self.get_name()} is blooming beautifully!")
+            print(f" {self.get_name().capitalize()} is blooming beautifully!")
         else:
-            print(f" {self.get_name()} has not bloomed yet")
+            print(f" {self.get_name().capitalize()} has not bloomed yet")
+
+
+class Tree(Plant):
+    def __init__(self, name: str, height_cm: float,
+                 age_days: int, trunk_diameter: float) -> None:
+        super().__init__(name, height_cm, age_days)
+        self._trunk_diameter = float(trunk_diameter)
+
+    def show(self) -> None:
+        super().show()
+        print(f" Trunk diameter: {self._trunk_diameter}cm")
+
+    def produce_shade(self) -> None:
+        print(f"Tree {self.get_name().capitalize()} now produces a shade of "
+              f"{self.get_height()}cm long and "
+              f"{self._trunk_diameter}cm wide.")
 
 
 class Seed(Flower):
     def __init__(self, name: str, height_cm: float,
-                 age_days: int, color: str) -> None:
+                 age_days: int, color: str, seed_count: int) -> None:
         super().__init__(name, height_cm, age_days, color)
+        self._seed_count = seed_count
+        self._seeds = 0
+
+    def bloom(self) -> None:
+        super().bloom()
+        self._seeds = self._seed_count
+
+    def show(self) -> None:
+        super().show()
+        print(f" Seeds: {self._seeds}")
 
 
 def test_garden_analytics() -> None:
     print("=== Check year-old")
-    # print the two "Is 30/400 days more than a year? -> ..." lines
-    # using your static method
-
+    print(f"Is 30 days more than a year? -> {Plant.isOlderOneYear(30)}")
+    print(f"Is 400 days more than a year? -> {Plant.isOlderOneYear(400)}")
     print("\n=== Flower")
-    rose = Flower("rose", 15, 10)
+    rose = Flower("rose", 15, 10, "red")
     rose.show()
     print("[statistics for Rose]")
-    # rose stats
+    rose._stats.display()
     print("[asking the rose to grow and bloom]")
-    # rose.grow(...), rose.bloom(), rose.show()
+    rose.grow(8)
+    rose.bloom()
+    rose.show()
     print("[statistics for Rose]")
-    # rose stats
-
+    rose._stats.display()
     print("\n=== Tree")
-    # create oak, oak.show()
+    oak = Tree("oak", 200, 365, 5)
+    oak.show()
     print("[statistics for Oak]")
-    # oak stats
+    oak._stats.display()
     print("[asking the oak to produce shade]")
-    # oak.produce_shade()
+    oak.produce_shade()
     print("[statistics for Oak]")
-    # oak stats
+    oak._stats.display()
 
     print("\n=== Seed")
-    # create sunflower, sunflower.show()
+    sunflower = Seed("sunflower", 80, 45, "yellow", 42)
+    sunflower.show()
     print("[make sunflower grow, age and bloom]")
-    # sunflower.grow(...), .age(...), .bloom(), .show()
+    sunflower.grow(30)
+    sunflower.age(20)
+    sunflower.bloom()
+    sunflower.show()
     print("[statistics for Sunflower]")
-    # sunflower stats
+    sunflower._stats.display()
 
     print("\n=== Anonymous")
-    # create the unknown plant (class method), show()
+    unknown = Plant.createUnknownPlant()
+    unknown.show()
     print("[statistics for Unknown plant]")
-    # unknown plant stats
+    unknown._stats.display()
 
 
 if __name__ == "__main__":
