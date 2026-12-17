@@ -16,7 +16,7 @@
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self.height = height
+        self.height = float(height)
         self.age = age
 
     def show(self) -> None:
@@ -39,7 +39,7 @@ class Garden:
 if __name__ == "__main__":
     print("=== Garden Plant Registry ===")
     g = Garden()
-    g.add(Plant("rose", 25.0, 30))
+    g.add(Plant("rose", 25, 30))
     g.add(Plant("sunflower", 80, 45))
     g.add(Plant("cactus", 15, 120))
     g.show()
