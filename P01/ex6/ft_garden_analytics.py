@@ -26,18 +26,18 @@ class Plant:
 
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
-        self._height = height
+        self._height = float(height)
         self._days = age
         self._stats = Plant._Stats()
 
     @staticmethod
-    def isOlderOneYear(age: int) -> bool:
+    def is_older_one_year(age: int) -> bool:
         if (age > 365):
             return (True)
         return (False)
 
     @classmethod
-    def createUnknownPlant(cls) -> "Plant":
+    def create_unknown_plant(cls) -> "Plant":
         return cls(name="unknown plant", height=0, age=0)
 
     def set_height(self, height: float) -> None:
@@ -54,7 +54,7 @@ class Plant:
             print("Age update rejected")
             return
         self._days = age
-        print(f"Age updated: {age}cm")
+        print(f"Age updated: {age} days old")
 
     def get_name(self) -> str:
         return (self._name)
@@ -99,10 +99,21 @@ class Flower(Plant):
 
 
 class Tree(Plant):
+    class _TreeStats(Plant._Stats):
+        def __init__(self) -> None:
+            super().__init__()
+            self._shade = 0
+
+        def display(self) -> None:
+            super().display()
+            print(f"{self._shade} shade")
+
     def __init__(self, name: str, height_cm: float,
                  age_days: int, trunk_diameter: float) -> None:
         super().__init__(name, height_cm, age_days)
         self._trunk_diameter = float(trunk_diameter)
+        self._tree_stats = Tree._TreeStats()
+        self._stats = self._tree_stats
 
     def show(self) -> None:
         super().show()
@@ -112,6 +123,7 @@ class Tree(Plant):
         print(f"Tree {self.get_name().capitalize()} now produces a shade of "
               f"{self.get_height()}cm long and "
               f"{self._trunk_diameter}cm wide.")
+        self._tree_stats._shade += 1
 
 
 class Seed(Flower):
@@ -132,8 +144,8 @@ class Seed(Flower):
 
 def test_garden_analytics() -> None:
     print("=== Check year-old")
-    print(f"Is 30 days more than a year? -> {Plant.isOlderOneYear(30)}")
-    print(f"Is 400 days more than a year? -> {Plant.isOlderOneYear(400)}")
+    print(f"Is 30 days more than a year? -> {Plant.is_older_one_year(30)}")
+    print(f"Is 400 days more than a year? -> {Plant.is_older_one_year(400)}")
     print("\n=== Flower")
     rose = Flower("rose", 15, 10, "red")
     rose.show()
@@ -149,7 +161,7 @@ def test_garden_analytics() -> None:
     oak = Tree("oak", 200, 365, 5)
     oak.show()
     print("[statistics for Oak]")
-    oak._stats.display()
+    oak._tree_stats.display()
     print("[asking the oak to produce shade]")
     oak.produce_shade()
     print("[statistics for Oak]")
@@ -167,7 +179,7 @@ def test_garden_analytics() -> None:
     sunflower._stats.display()
 
     print("\n=== Anonymous")
-    unknown = Plant.createUnknownPlant()
+    unknown = Plant.create_unknown_plant()
     unknown.show()
     print("[statistics for Unknown plant]")
     unknown._stats.display()
