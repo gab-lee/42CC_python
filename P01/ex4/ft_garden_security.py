@@ -18,8 +18,14 @@ class Plant:
         self._name = name
         self._height = 0.0
         self._days = 0
-        self.set_height(height)
-        self.set_age(age)
+        if height < 0:
+            print(f"{name.capitalize()}: Error, height can't be negative")
+        else:
+            self._height = float(height)
+        if age < 0:
+            print(f"{name.capitalize()}: Error, age can't be negative")
+        else:
+            self._days = age
 
     def set_height(self, height: float) -> None:
         if (height < 0):
@@ -57,7 +63,7 @@ class Plant:
 
 if __name__ == "__main__":
     print("=== Garden Security System ===")
-    rose = Plant("rose", 25, 30)
+    rose = Plant("rose", 15, 10)
     print("Plant created: ", end="")
     rose.show()
     print("")
