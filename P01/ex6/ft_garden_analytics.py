@@ -120,7 +120,7 @@ class Tree(Plant):
             self._shade += 1
 
         def get_stats(self) -> str:
-            return super().get_stats() + f", {self._shade} shade"
+            return super().get_stats() + f"\n {self._shade} shade"
 
     def __init__(self, name: str, height_cm: float,
                  age_days: int, trunk_diameter: float) -> None:
