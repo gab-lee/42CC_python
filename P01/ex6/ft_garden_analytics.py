@@ -35,7 +35,7 @@ class Plant:
 
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
-        self._height = float(height)
+        self._height = height + 0.0
         self._days = age
         self._stats = Plant._Stats()
 
@@ -125,7 +125,7 @@ class Tree(Plant):
     def __init__(self, name: str, height_cm: float,
                  age_days: int, trunk_diameter: float) -> None:
         super().__init__(name, height_cm, age_days)
-        self._trunk_diameter = float(trunk_diameter)
+        self._trunk_diameter = trunk_diameter + 0.0
         self._tree_stats = Tree._TreeStats()
         self._stats = self._tree_stats
 

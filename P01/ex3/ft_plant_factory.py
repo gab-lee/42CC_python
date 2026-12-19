@@ -47,4 +47,4 @@ if __name__ == "__main__":
     g.add(Plant("oak", 200.0, 365))
     g.add(Plant("cactus", 5.0, 90))
     g.add(Plant("sunflower", 80.0, 45))
-    g.add(Plant("fern", 15.0, 1200))
+    g.add(Plant("fern", 15.0, 120))

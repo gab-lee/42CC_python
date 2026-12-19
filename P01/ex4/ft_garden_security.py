@@ -21,7 +21,7 @@ class Plant:
         if height < 0:
             print(f"{name.capitalize()}: Error, height can't be negative")
         else:
-            self._height = float(height)
+            self._height = height + 0.0
         if age < 0:
             print(f"{name.capitalize()}: Error, age can't be negative")
         else:
@@ -33,7 +33,7 @@ class Plant:
                   "Error, height can't be negative")
             print("Height update rejected")
             return
-        self._height = float(height)
+        self._height = height + 0.0
         print(f"Height updated: {height}cm")
 
     def set_age(self, age: int) -> None:

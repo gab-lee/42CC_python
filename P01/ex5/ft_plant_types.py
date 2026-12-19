@@ -16,7 +16,7 @@
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
-        self._height = float(height)
+        self._height = height + 0.0
         self._days = age
 
     def set_height(self, height: float) -> None:
@@ -25,7 +25,7 @@ class Plant:
                   "Error, height can't be negative")
             print("Height update rejected")
             return
-        self._height = float(height)
+        self._height = height + 0.0
         print(f"Height updated: {self._height}cm")
 
     def set_age(self, age: int) -> None:
@@ -79,7 +79,7 @@ class Tree(Plant):
     def __init__(self, name: str, height_cm: float,
                  age_days: int, trunk_diameter: float) -> None:
         super().__init__(name, height_cm, age_days)
-        self._trunk_diameter = float(trunk_diameter)
+        self._trunk_diameter = trunk_diameter + 0.0
 
     def show(self) -> None:
         super().show()
@@ -101,7 +101,7 @@ class Vegetable(Plant):
     def show(self) -> None:
         super().show()
         print(f" Harvest season: {self._harvest_season}")
-        print(f" Nutritional value: {int(self._nutritional_value)}")
+        print(f" Nutritional value: {round(self._nutritional_value)}")
 
     def age(self, time: int) -> None:
         super().age(time)
