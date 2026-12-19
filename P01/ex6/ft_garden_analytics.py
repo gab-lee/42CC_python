@@ -29,9 +29,9 @@ class Plant:
         def add_show(self) -> None:
             self._show += 1
 
-        def display(self) -> None:
-            print(f"Stats: {self._grow} grow, "
-                  f"{self._age} age, {self._show} show")
+        def get_stats(self) -> None:
+            return (f"Stats: {self._grow} grow, "
+                    f"{self._age} age, {self._show} show")
 
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
@@ -116,9 +116,9 @@ class Tree(Plant):
         def add_shade(self) -> None:
             self._shade += 1
 
-        def display(self) -> None:
-            super().display()
-            print(f" {self._shade} shade")
+        def get_stats(self) -> None:
+            return (super().get_stats() +
+                    f" {self._shade} shade")
 
     def __init__(self, name: str, height_cm: float,
                  age_days: int, trunk_diameter: float) -> None:
@@ -154,6 +154,10 @@ class Seed(Flower):
         print(f" Seeds: {self._seeds}")
 
 
+def display_stats(plant: Plant) -> None:
+    plant.get_stats().display()
+
+
 def test_garden_analytics() -> None:
     print("=== Check year-old")
     print(f"Is 30 days more than a year? -> {Plant.is_older_one_year(30)}")
@@ -162,22 +166,22 @@ def test_garden_analytics() -> None:
     rose = Flower("rose", 15, 10, "red")
     rose.show()
     print("[statistics for Rose]")
-    rose._stats.display()
+    rose._stats.get_stats()
     print("[asking the rose to grow and bloom]")
     rose.grow(8)
     rose.bloom()
     rose.show()
     print("[statistics for Rose]")
-    rose._stats.display()
+    rose._stats.get_stats()
     print("\n=== Tree")
     oak = Tree("oak", 200, 365, 5)
     oak.show()
     print("[statistics for Oak]")
-    oak._tree_stats.display()
+    oak._tree_stats.get_stats()
     print("[asking the oak to produce shade]")
     oak.produce_shade()
     print("[statistics for Oak]")
-    oak._stats.display()
+    oak._stats.get_stats()
 
     print("\n=== Seed")
     sunflower = Seed("sunflower", 80, 45, "yellow", 42)
@@ -188,13 +192,13 @@ def test_garden_analytics() -> None:
     sunflower.bloom()
     sunflower.show()
     print("[statistics for Sunflower]")
-    sunflower._stats.display()
+    sunflower._stats.get_stats()
 
     print("\n=== Anonymous")
     unknown = Plant.create_unknown_plant()
     unknown.show()
     print("[statistics for Unknown plant]")
-    unknown._stats.display()
+    unknown._stats.get_stats()
 
 
 if __name__ == "__main__":
