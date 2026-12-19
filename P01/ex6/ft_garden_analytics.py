@@ -29,7 +29,6 @@ class Plant:
         def add_show(self) -> None:
             self._show += 1
 
-
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name = name
         self._height = float(height)
@@ -37,9 +36,9 @@ class Plant:
         self._stats = Plant._Stats()
 
     def show_stats(self) -> None:
-         print(f"Stats: {self._stats._grow} grow, "
-                f"{self._stats._age} age, {self._stats._show} show")
-                        
+        print(f"Stats: {self._stats._grow} grow, "
+              f"{self._stats._age} age, {self._stats._show} show")
+
     @staticmethod
     def is_older_one_year(age: int) -> bool:
         if (age > 365):
@@ -117,7 +116,6 @@ class Tree(Plant):
         def add_shade(self) -> None:
             self._shade += 1
 
-
     def __init__(self, name: str, height_cm: float,
                  age_days: int, trunk_diameter: float) -> None:
         super().__init__(name, height_cm, age_days)
@@ -128,7 +126,7 @@ class Tree(Plant):
     def show_stats(self) -> None:
         super().show_stats()
         print(f" {self._tree_stats._shade} shade")
-        
+
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self._trunk_diameter}cm")
