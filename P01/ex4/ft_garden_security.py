@@ -34,7 +34,7 @@ class Plant:
             print("Height update rejected")
             return
         self._height = float(height)
-        print(f"Height updated: {self._height}cm")
+        print(f"Height updated: {height}cm")
 
     def set_age(self, age: int) -> None:
         if (age < 0):
@@ -42,7 +42,7 @@ class Plant:
             print("Age update rejected")
             return
         self._days = age
-        print(f"Age updated: {age} days old")
+        print(f"Age updated: {age} days")
 
     def get_height(self) -> float:
         return (round(self._height, 1))

@@ -20,6 +20,15 @@ class Plant:
             self._age = 0
             self._show = 0
 
+        def add_grow(self) -> None:
+            self._grow += 1
+
+        def add_age(self) -> None:
+            self._age += 1
+
+        def add_show(self) -> None:
+            self._show += 1
+
         def display(self) -> None:
             print(f"Stats: {self._grow} grow, "
                   f"{self._age} age, {self._show} show")
@@ -66,17 +75,17 @@ class Plant:
         return (self._days)
 
     def show(self) -> None:
-        self._stats._show += 1
+        self._stats.add_show()
         print(f"{self._name.capitalize()}: {self.get_height()}cm, "
               f"{self.get_age()} days old")
 
     def grow(self, len: float) -> None:
         self._height += len
-        self._stats._grow += 1
+        self._stats.add_grow()
 
     def age(self, time: int) -> None:
         self._days += time
-        self._stats._age += 1
+        self._stats.add_age()
 
 
 class Flower(Plant):
@@ -104,9 +113,12 @@ class Tree(Plant):
             super().__init__()
             self._shade = 0
 
+        def add_shade(self) -> None:
+            self._shade += 1
+
         def display(self) -> None:
             super().display()
-            print(f"{self._shade} shade")
+            print(f" {self._shade} shade")
 
     def __init__(self, name: str, height_cm: float,
                  age_days: int, trunk_diameter: float) -> None:
@@ -123,7 +135,7 @@ class Tree(Plant):
         print(f"Tree {self.get_name().capitalize()} now produces a shade of "
               f"{self.get_height()}cm long and "
               f"{self._trunk_diameter}cm wide.")
-        self._tree_stats._shade += 1
+        self._tree_stats.add_shade()
 
 
 class Seed(Flower):
