@@ -11,7 +11,7 @@
 #                                                                             #
 # ########################################################################### #
 
-def garden_operations(operation_number):
+def garden_operations(operation_number: int) -> None:
     try:
         if (operation_number == 0):
             return int("abc")
@@ -32,10 +32,9 @@ def garden_operations(operation_number):
         print(f"Caught TypeError: {e}")
     else:
         print("Operation completed successfully")
-    return ()
 
 
-def test_error_types():
+def test_error_types() -> None:
     for i in range(5):
         print(f"Testing operation {i}...")
         garden_operations(i)

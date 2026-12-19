@@ -11,7 +11,7 @@
 #                                                                             #
 # ########################################################################### #
 
-def input_temperature(temp_str: str):
+def input_temperature(temp_str: str) -> int:
     temp = int(temp_str)
     if (temp < 0):
         raise ValueError(f"{temp}°C is too cold for plants (min 0°C)")
@@ -20,7 +20,7 @@ def input_temperature(temp_str: str):
     return (int(temp_str))
 
 
-def test_temperature():
+def test_temperature() -> None:
     for test_input in ["25", "abc", "100", "-50"]:
         try:
             temp = (test_input)
@@ -29,7 +29,7 @@ def test_temperature():
         except ValueError as e:
             print(f"Caught error: {e}\n")
         else:
-            print(f"Temperature is now {temp}°C\n")
+            print(f"Temperature is now {test_input}°C\n")
     print("All tests completed - program didn't crash!")
 
 

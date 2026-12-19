@@ -2,7 +2,7 @@
 # ########################################################################### #
 #   shebang: 1                                                                #
 #                                                          :::      ::::::::  #
-#   ft_fitrst_exception.py                               :+:      :+:    :+:  #
+#   ft_first_exception.py                                :+:      :+:    :+:  #
 #                                                      +:+ +:+         +:+    #
 #   By: gabrlee <gabrlee@student.42singapore.sg>     +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
@@ -11,11 +11,11 @@
 #                                                                             #
 # ########################################################################### #
 
-def input_temperature(temp_str: str):
+def input_temperature(temp_str: str) -> int:
     return (int(temp_str))
 
 
-def test_temperature():
+def test_temperature() -> None:
     for test_input in ["25", "abc"]:
         try:
             temp = (test_input)
@@ -24,7 +24,7 @@ def test_temperature():
         except ValueError as e:
             print(f"Caught error: {e}\n")
         else:
-            print(f"Temperature is now {temp}°C\n")
+            print(f"Temperature is now {test_input}°C\n")
     print("All tests completed - program didn't crash!")
 
 
