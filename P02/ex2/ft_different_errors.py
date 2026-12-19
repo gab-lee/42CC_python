@@ -14,14 +14,14 @@
 def garden_operations(operation_number: int) -> None:
     try:
         if (operation_number == 0):
-            return int("abc")
+            _ = int("abc")
         elif (operation_number == 1):
-            return (1 / 0)
+            _ = 1 / 0
         elif (operation_number == 2):
             with open("/non/existent/file") as f:
                 f.read()
         elif (operation_number == 3):
-            return ("hello" + 42)
+            _ = "hello" + 42  # type: ignore[operator]
     except ValueError as e:
         print(f"Caught ValueError: {e}")
     except ZeroDivisionError as e:
@@ -35,9 +35,16 @@ def garden_operations(operation_number: int) -> None:
 
 
 def test_error_types() -> None:
-    for i in range(5):
-        print(f"Testing operation {i}...")
-        garden_operations(i)
+    print("Testing operation 0...")
+    garden_operations(0)
+    print("Testing operation 1...")
+    garden_operations(1)
+    print("Testing operation 2...")
+    garden_operations(2)
+    print("Testing operation 3...")
+    garden_operations(3)
+    print("Testing operation 4...")
+    garden_operations(4)
     print("\nAll error types tested succesffully!")
 
 
