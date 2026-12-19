@@ -12,40 +12,37 @@
 # ########################################################################### #
 
 def garden_operations(operation_number: int) -> None:
-    try:
-        if (operation_number == 0):
-            _ = int("abc")
-        elif (operation_number == 1):
-            _ = 1 / 0
-        elif (operation_number == 2):
-            with open("/non/existent/file") as f:
-                f.read()
-        elif (operation_number == 3):
-            _ = "hello" + 42  # type: ignore[operator]
-    except ValueError as e:
-        print(f"Caught ValueError: {e}")
-    except ZeroDivisionError as e:
-        print(f"Caught ZeroDivisionError: {e}")
-    except FileNotFoundError as e:
-        print(f"Caught FileNotFoundError: {e}")
-    except TypeError as e:
-        print(f"Caught TypeError: {e}")
+
+    if (operation_number == 0):
+        _ = int("abc")
+    elif (operation_number == 1):
+        _ = 1 / 0
+    elif (operation_number == 2):
+        with open("/non/existent/file") as f:
+            f.read()
+    elif (operation_number == 3):
+        _ = "hello" + 42
     else:
         print("Operation completed successfully")
 
 
 def test_error_types() -> None:
-    print("Testing operation 0...")
-    garden_operations(0)
-    print("Testing operation 1...")
-    garden_operations(1)
-    print("Testing operation 2...")
-    garden_operations(2)
-    print("Testing operation 3...")
-    garden_operations(3)
-    print("Testing operation 4...")
-    garden_operations(4)
-    print("\nAll error types tested succesffully!")
+    for i in [0, 1, 2, 3, 4]:
+        print(f"Testing operation {i}...")
+        try:
+            garden_operations(i)
+        except ValueError as e:
+            print(f"Caught ValueError: {e}")
+        except ZeroDivisionError as e:
+            print(f"Caught ZeroDivisionError: {e}")
+        except FileNotFoundError as e:
+            print(f"Caught FileNotFoundError: {e}")
+        except TypeError as e:
+            print(f"Caught TypeError: {e}")
+        except (ValueError, ZeroDivisionError,
+                FileNotFoundError, TypeError) as e:
+            print(f"Caught multiple errors: {e}")
+    print("\nAll error types tested successfully!")
 
 
 if __name__ == "__main__":
