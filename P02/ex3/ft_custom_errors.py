@@ -18,18 +18,18 @@ class Plant:
 
 
 class GardenError(Exception):
-    pass
+    def __init__(self, message: str = "Unknown garden error") -> None:
+        super().__init__(message)
 
 
 class PlantError(GardenError):
-    def __init__(self, plant: Plant) -> None:
-        self.plant = plant
-        super().__init__(f"The {plant.name} plant is wilting!")
+    def __init__(self, message: str = "Unknown plant error") -> None:
+        super().__init__(message)
 
 
 class WaterError(GardenError):
-    def __init__(self) -> None:
-        super().__init__("Not Enough water in the tank!")
+    def __init__(self, message: str = "Unknown water error") -> None:
+        super().__init__(message)
 
 
 def test_custom_errors() -> None:
@@ -37,23 +37,23 @@ def test_custom_errors() -> None:
     try:
         tomato = Plant("tomato", "wilting")
         if (tomato.state == "wilting"):
-            raise PlantError(tomato)
+            raise PlantError(f"The {tomato.name} plant is wilting!")
     except PlantError as e:
         print(f"Caught PlantError: {e}")
     print("\nTesting WaterError...")
     try:
         water = 0
         if (water <= 0):
-            raise WaterError
+            raise WaterError("Not enough water in the tank!")
     except WaterError as e:
         print(f"Caught WaterError: {e}")
     print("\nTesting catching all garden errors...")
     try:
-        raise PlantError(tomato)
+        raise PlantError(f"The {tomato.name} plant is wilting!")
     except GardenError as e:
         print(f"Caught GardenError: {e}")
     try:
-        raise WaterError
+        raise WaterError("Not enough water in the tank!")
     except GardenError as e:
         print(f"Caught GardenError: {e}")
     print("\nAll custom error types work correctly!")
