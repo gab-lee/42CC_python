@@ -28,11 +28,21 @@ def water_plant(plant_name: str) -> None:
 
 
 def test_watering_system() -> None:
-    print("\nTesting watering system...")
-    plants = ["Tomato", "lettuce"]
+    print("\nTesting valid plants...")
     print("Opening watering system")
     try:
-        for plant in plants:
+        for plant in ["Tomato", "Lettuce", "Carrots"]:
+            water_plant(plant)
+    except PlantError as e:
+        print(f"Caught PlantError: {e}")
+        print(".. ending tests and returning to main")
+    finally:
+        print("Closing watering system")
+
+    print("\nTesting invalid plants...")
+    print("Opening watering system")
+    try:
+        for plant in ["Tomato", "lettuce"]:
             water_plant(plant)
     except PlantError as e:
         print(f"Caught PlantError: {e}")
