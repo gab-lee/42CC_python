@@ -11,51 +11,90 @@
 #                                                                             #
 # ########################################################################### #
 
+import random
+
+
 class Player:
     def __init__(self, name: str):
         self.name = name
-        self.achievements: set[str] = set()
+        self._ach: set[str] = set()
 
-    def add_achievement(self, achievement: str) -> None:
-        self.achievements.add(achievement)
+    def add_ach(self, ach: list[str]) -> None:
+        self._ach = set(ach)
 
-    def show_achievements(self):
-        print(f"Player {self.name}: {self.achievements}")
+    def show_ach(self):
+        print(f"Player {self.name}: {self._ach}")
+
+    def get_ach(self) -> set[str]:
+        return self._ach
 
 
 class Tracker:
     def __init__(self):
         self.players = []
-        self.achievements = []
+        self.ach = []
 
     def new_player(self, name: str):
         self.players += [Player(name)]
 
-    def show_player_achievements(self):
+    def fill_ach(self):
         for p in self.players:
-            p.show_achievements()
+            p.add_ach(random.sample(self.ach, 5))
 
-    def achievement_analysis(self):
-        temp = 1
-        print(f"All distinct achievements: {temp}\n")
-        print(f"Common achievements: {temp}\n")
+    def show_player_ach(self):
         for p in self.players:
-            print(f"Only {p.name} has: {temp}")
+            p.show_ach()
+
+    def ach_analysis(self):
+        all_ach = set()
+        for p in self.players:
+            all_ach = all_ach.union(p.get_ach())
+        print(f"All distinct achievements: {all_ach}\n")
+
+        common_ach = all_ach
+        for p in self.players:
+            common_ach = common_ach.intersection(p.get_ach())
+        print(f"Common achievements: {common_ach}\n")
+
+        for p in self.players:
+            only_ach = p.get_ach()
+            for q in self.players:
+                if q is not p:
+                    only_ach = \
+                        only_ach.difference(only_ach.intersection(q.get_ach()))
+            print(f"Only {p.name} has: {only_ach}")
         print("")
+
         for p in self.players:
-            print(f"{p.name} is missing: {temp}")
+            print(f"{p.name} is missing: {all_ach.difference(p.get_ach())}")
 
 
-def gen_player_achievements():
+def gen_player_ach():
     tracker = Tracker()
     for p in ["Alice", "Bob", "Charlie", "Dylan"]:
         tracker.new_player(p)
-    tracker.achievements = []
-    tracker.show_player_achievements()
+    tracker.ach = [
+                            "Crafting Genius",
+                            "World Savior",
+                            "Master Explorer",
+                            "Collector Supreme",
+                            "Untouchable",
+                            "Boss Slayer",
+                            "Strategist",
+                            "Unstoppable",
+                            "Speed Runner",
+                            "Survivor",
+                            "Treasure Hunter",
+                            "First Steps",
+                            "Sharp Mind",
+                            "Hidden Path Finder",
+                            ]
+    tracker.fill_ach()
+    tracker.show_player_ach()
     print("")
-    tracker.achievement_analysis()
+    tracker.ach_analysis()
 
 
 if __name__ == "__main__":
     print("=== Achievement Tracker System ===\n")
-    gen_player_achievements()
+    gen_player_ach()
