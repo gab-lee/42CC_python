@@ -11,7 +11,31 @@
 #                                                                             #
 # ########################################################################### #
 
+import random
+from typing import Generator
+
+
+def gen_event() -> Generator[tuple[str, str], None, None]:
+    players = ["Alice", "Bob", "Charlie", "Dylan"]
+    actions = ["run", "eat", "sleep", "grab", "move", "swim"]
+    while True:
+        rand_player = random.sample(players, 1)[0]
+        rand_action = random.sample(actions, 1)[0]
+        yield (rand_player, rand_action)
+
+
+def consume_event() -> None:
+    pass
 
 
 if __name__ == "__main__":
-    pass
+    events = gen_event()
+    for i in range(1000):
+        player, action = next(events)
+        print(f"Event {i}: Player {player} did action {action}")
+    ten_events = []
+    for _ in range(10):
+        ten_events += [(next(events))]
+    print(f"Built list of 10 events: {ten_events}")
+    #for ? in ?:
+    #    consume_event()
