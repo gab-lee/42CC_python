@@ -13,42 +13,45 @@
 
 import math
 
+PROMPT = "Enter new coordinates as floats in format 'x,y,z': "
 
-def get_player_pos():
-    inputs = [0, 0]
-    print("Get a first set of coordinates")
-    while (not inputs[0]):
+
+def get_player_pos() -> tuple[float, float, float]:
+    while True:
+        parts = input(PROMPT).split(",")
         try:
-            coord_a: tuple = tuple(map(float, input(
-                "Enter new coordinates as floats in format 'x,y,z': ").split(",")))
+            x, y, z = parts
         except ValueError:
-            print("Invalid syntax")
-        else:
-            inputs[0] = 1
-            print(f"Got a first tuple: {coord_a}")
-            print(f"It includes: X={coord_a[0]}, Y={coord_a[1]}, Z={coord_a[2]})")
-            print(f"Distance to center: {get_dist_points(coord_a, (0, 0, 0))}\n")
-    print("Get a second set of coordinates")
-    while (not inputs[1]):
+            print("Invalid syntax: expected exactly 3 values")
+            continue
         try:
-            coord_b: tuple = tuple(map(float, input(
-                "Enter new coordinates as floats in format 'x,y,z': ").split(",")))
-        except ValueError:
-            print("Invalid syntax")
-        else:
-            inputs[1] = 1
-            print(f"Got a first tuple: {coord_b}")
-            print(f"It includes: X={coord_b[0]}, Y={coord_b[1]}, Z={coord_b[2]})")
-            print(f"Distance between the 2 sets of coordinates: {get_dist_points(coord_a, coord_b)}\n")
+            return (float(x), float(y), float(z))
+        except ValueError as e:
+            print(f"Invalid syntax: {e}")
 
 
-def get_dist_points(a: tuple, b: tuple):
-    pairs = tuple(a - b for a, b in zip(a, b))
-    sum_of_squares = sum(map(lambda x: x**2, pairs))
-    dist = round(math.sqrt(sum_of_squares), 4)
-    return (dist)
+def get_dist_points(
+    a: tuple[float, float, float], b: tuple[float, float, float]
+) -> float:
+    dx = a[0] - b[0]
+    dy = a[1] - b[1]
+    dz = a[2] - b[2]
+    return round(math.sqrt(dx**2 + dy**2 + dz**2), 4)
 
 
 if __name__ == "__main__":
     print("=== Game Coordinate System ===\n")
-    get_player_pos()
+
+    print("Get a first set of coordinates")
+    coord_a = get_player_pos()
+    print(f"Got a first tuple: {coord_a}")
+    print(f"It includes: X={coord_a[0]}, Y={coord_a[1]}, Z={coord_a[2]})")
+    print("Distance to center: "
+          f"{get_dist_points(coord_a, (0.0, 0.0, 0.0))}\n")
+
+    print("Get a second set of coordinates")
+    coord_b = get_player_pos()
+    print(f"Got a first tuple: {coord_b}")
+    print(f"It includes: X={coord_b[0]}, Y={coord_b[1]}, Z={coord_b[2]})")
+    print("Distance between the 2 sets of coordinates: "
+          f"{get_dist_points(coord_a, coord_b)}\n")

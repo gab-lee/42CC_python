@@ -37,5 +37,5 @@ if __name__ == "__main__":
     for _ in range(10):
         ten_events += [(next(events))]
     print(f"Built list of 10 events: {ten_events}")
-    #for ? in ?:
-    #    consume_event()
+    # for ? in ?:
+    #     consume_event()

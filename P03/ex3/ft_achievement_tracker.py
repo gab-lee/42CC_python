@@ -13,16 +13,37 @@
 
 import random
 
+ACHIEVEMENTS = [
+    "Crafting Genius",
+    "World Savior",
+    "Master Explorer",
+    "Collector Supreme",
+    "Untouchable",
+    "Boss Slayer",
+    "Strategist",
+    "Unstoppable",
+    "Speed Runner",
+    "Survivor",
+    "Treasure Hunter",
+    "First Steps",
+    "Sharp Mind",
+    "Hidden Path Finder",
+]
+
+
+def gen_player_achievements() -> set[str]:
+    return set(random.sample(ACHIEVEMENTS, 5))
+
 
 class Player:
-    def __init__(self, name: str):
+    def __init__(self, name: str) -> None:
         self.name = name
         self._ach: set[str] = set()
 
-    def add_ach(self, ach: list[str]) -> None:
-        self._ach = set(ach)
+    def add_ach(self, ach: set[str]) -> None:
+        self._ach = ach
 
-    def show_ach(self):
+    def show_ach(self) -> None:
         print(f"Player {self.name}: {self._ach}")
 
     def get_ach(self) -> set[str]:
@@ -30,23 +51,22 @@ class Player:
 
 
 class Tracker:
-    def __init__(self):
-        self.players = []
-        self.ach = []
+    def __init__(self) -> None:
+        self.players: list[Player] = []
 
-    def new_player(self, name: str):
+    def new_player(self, name: str) -> None:
         self.players += [Player(name)]
 
-    def fill_ach(self):
+    def fill_ach(self) -> None:
         for p in self.players:
-            p.add_ach(random.sample(self.ach, 5))
+            p.add_ach(gen_player_achievements())
 
-    def show_player_ach(self):
+    def show_player_ach(self) -> None:
         for p in self.players:
             p.show_ach()
 
-    def ach_analysis(self):
-        all_ach = set()
+    def ach_analysis(self) -> None:
+        all_ach: set[str] = set()
         for p in self.players:
             all_ach = all_ach.union(p.get_ach())
         print(f"All distinct achievements: {all_ach}\n")
@@ -69,26 +89,10 @@ class Tracker:
             print(f"{p.name} is missing: {all_ach.difference(p.get_ach())}")
 
 
-def gen_player_ach():
+def test_tracker() -> None:
     tracker = Tracker()
     for p in ["Alice", "Bob", "Charlie", "Dylan"]:
         tracker.new_player(p)
-    tracker.ach = [
-                            "Crafting Genius",
-                            "World Savior",
-                            "Master Explorer",
-                            "Collector Supreme",
-                            "Untouchable",
-                            "Boss Slayer",
-                            "Strategist",
-                            "Unstoppable",
-                            "Speed Runner",
-                            "Survivor",
-                            "Treasure Hunter",
-                            "First Steps",
-                            "Sharp Mind",
-                            "Hidden Path Finder",
-                            ]
     tracker.fill_ach()
     tracker.show_player_ach()
     print("")
@@ -97,4 +101,4 @@ def gen_player_ach():
 
 if __name__ == "__main__":
     print("=== Achievement Tracker System ===\n")
-    gen_player_ach()
+    test_tracker()

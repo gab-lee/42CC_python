@@ -13,16 +13,19 @@
 
 import sys
 
+USAGE = ("No scores provided. "
+         "Usage: python3 ft_score_analytics.py <score1> <score2> ...")
 
-def player_score_analytics():
+
+def player_score_analytics() -> None:
     print("=== Player Score Analytics ===")
     argc: int = len(sys.argv)
     if (argc == 1):
-        print("No scores provided. Usage: python3 ft_score_analytics.py <score1> <score2> ...")
+        print(USAGE)
     else:
         scores = process_scores(sys.argv[1:])
         if (not scores):
-            print("No scores provided. Usage: python3 ft_score_analytics.py <score1> <score2> ...")
+            print(USAGE)
         else:
             summary_scores(scores)
 
@@ -37,7 +40,7 @@ def process_scores(argv: list[str]) -> list[int]:
     return (scores)
 
 
-def summary_scores(scores: list[int]):
+def summary_scores(scores: list[int]) -> None:
     n_players = len(scores)
     total_scores = sum(scores)
     print(f"Scores processed: {scores}")
