@@ -25,12 +25,18 @@ def get_player_pos() -> tuple[float, float, float] | None:
             print()
             return None
         except ValueError:
-            print("Invalid syntax: expected exactly 3 values")
+            print("Invalid syntax")
             continue
-        try:
+        valid = True
+        for part in parts:
+            try:
+                float(part)
+            except ValueError as e:
+                print(f"Error on parameter {part!r}: {e}")
+                valid = False
+                break
+        if valid:
             return (float(x), float(y), float(z))
-        except ValueError as e:
-            print(f"Invalid syntax: {e}")
 
 
 def get_dist_points(
@@ -49,7 +55,7 @@ if __name__ == "__main__":
     coord_a = get_player_pos()
     if coord_a is not None:
         print(f"Got a first tuple: {coord_a}")
-        print(f"It includes: X={coord_a[0]}, Y={coord_a[1]}, Z={coord_a[2]})")
+        print(f"It includes: X={coord_a[0]}, Y={coord_a[1]}, Z={coord_a[2]}")
         print("Distance to center: "
               f"{get_dist_points(coord_a, (0.0, 0.0, 0.0))}\n")
         print("Get a second set of coordinates")
