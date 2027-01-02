@@ -1,0 +1,23 @@
+# *************************************************************************** #
+#                                                                             #
+#                                                         :::      ::::::::   #
+#    pyproject.toml                                     :+:      :+:    :+:   #
+#                                                     +:+ +:+         +:+     #
+#    By: gabrlee <gabrlee@student.42singapore.sg>   +#+  +:+       +#+        #
+#                                                 +#+#+#+#+#+   +#+           #
+#    Created: 2027/01/02 18:31:47 by gabrlee           #+#    #+#             #
+#    Updated: 2027/01/02 18:31:47 by gabrlee          ###   ########.fr       #
+#                                                                             #
+# *************************************************************************** #
+
+[tool.poetry]
+name = "the-codex"
+version = "0.1.0"
+description = "Python 05bis"
+authors = ["gab-lee"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pandas = "*"
+numpy = "*"
