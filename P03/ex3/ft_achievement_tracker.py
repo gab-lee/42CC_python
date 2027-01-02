@@ -32,7 +32,7 @@ ACHIEVEMENTS = [
 
 
 def gen_player_achievements() -> set[str]:
-    return set(random.sample(ACHIEVEMENTS, 5))
+    return set(random.sample(ACHIEVEMENTS, random.randint(6,10)))
 
 
 class Player:
@@ -86,7 +86,7 @@ class Tracker:
         print("")
 
         for p in self.players:
-            print(f"{p.name} is missing: {all_ach.difference(p.get_ach())}")
+            print(f"{p.name} is missing: {set(ACHIEVEMENTS).difference(p.get_ach())}")
 
 
 def test_tracker() -> None:
