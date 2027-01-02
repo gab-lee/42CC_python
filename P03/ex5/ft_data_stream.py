@@ -34,6 +34,7 @@ def consume_event(
 
 
 if __name__ == "__main__":
+    print ("=== Game Data Stream Processor ===")
     events = gen_event()
     for i in range(1000):
         player, action = next(events)
