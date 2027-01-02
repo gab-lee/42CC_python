@@ -25,8 +25,8 @@ if __name__ == "__main__":
     players_is_upper = [p.capitalize() for p in players if p == p.capitalize()]
     print(f"New list of capitalized names only: {players_is_upper}\n")
     score_dict = {p: random.randint(0, 1000) for p in players_upper}
-    print(f"Score Dict: {score_dict}")
+    print(f"Score dict: {score_dict}")
     score_avg = round(sum(score_dict.values()) / len(score_dict.keys()), 2)
-    print(f"Score average is: {score_avg}")
+    print(f"Score average is {score_avg}")
     high_scores = {k: v for k, v in score_dict.items() if v > score_avg}
     print(f"High scores: {high_scores}")
