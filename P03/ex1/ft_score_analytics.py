@@ -13,21 +13,15 @@
 
 import sys
 
-USAGE = ("No scores provided. "
-         "Usage: python3 ft_score_analytics.py <score1> <score2> ...")
-
 
 def player_score_analytics() -> None:
     print("=== Player Score Analytics ===")
-    argc: int = len(sys.argv)
-    if (argc == 1):
-        print(USAGE)
+    scores = process_scores(sys.argv[1:])
+    if (not scores):
+        print("No scores provided. "
+              "Usage: python3 ft_score_analytics.py <score1> <score2> ...")
     else:
-        scores = process_scores(sys.argv[1:])
-        if (not scores):
-            print(USAGE)
-        else:
-            summary_scores(scores)
+        summary_scores(scores)
 
 
 def process_scores(argv: list[str]) -> list[int]:
@@ -36,7 +30,7 @@ def process_scores(argv: list[str]) -> list[int]:
         try:
             scores += [int(arg)]
         except ValueError:
-            print(f"Invalid parameter {arg!r}")
+            print(f"Invalid parameter: {arg!r}")
     return (scores)
 
 

@@ -27,6 +27,6 @@ if __name__ == "__main__":
     score_dict = {p: random.randint(0, 1000) for p in players_upper}
     print(f"Score Dict: {score_dict}\n")
     score_avg = round(sum(score_dict.values()) / len(score_dict.keys()), 2)
-    print(f"Score average: {score_avg}")
+    print(f"Score average is: {score_avg}")
     high_scores = {k: v for k, v in score_dict.items() if v > score_avg}
     print(f"High scores: {high_scores}")
