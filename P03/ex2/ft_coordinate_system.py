@@ -21,7 +21,7 @@ def get_player_pos() -> tuple[float, float, float] | None:
         try:
             parts = input(PROMPT).split(",")
             x, y, z = parts
-        except EOFError:
+        except (EOFError, KeyboardInterrupt):
             print()
             return None
         except ValueError:
