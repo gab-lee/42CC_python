@@ -22,10 +22,10 @@ class InventorySys:
         for stuff in stuffs:
             parts = stuff.split(":")
             if (len(parts) != 2):
-                print(f"Error - invalid parameter {parts}")
+                print(f"Error - invalid parameter {parts[0]!r}")
                 continue
             if (parts[0] in self.get_items()):
-                print(f"Redundant item {parts[0]} - discarding")
+                print(f"Redundant item {parts[0]!r} - discarding")
                 continue
             try:
                 qty = int(parts[1])
@@ -53,7 +53,7 @@ class InventorySys:
         print("Total quantity of the "
               f"{len(self.get_items())} items: {total_qty}")
         for item, qty in self._inventory.items():
-            print(f"Item {item} represents {round(qty * 100 / total_qty, 2)}%")
+            print(f"Item {item} represents {round(qty * 100 / total_qty, 1)}%")
             if (max_item == "" or qty > self._inventory[max_item]):
                 max_item = item
             if (min_item == "" or qty < self._inventory[min_item]):
