@@ -13,8 +13,24 @@
 
 import sys
 
-argc = len(sys.argv)
+
+def archive_recovery():
+    print("=== Cyber Archives Recovery ===")
+    file_name = sys.argv[1]
+    try:
+        print(f"Accessing file {file_name!r}")
+        f = open(file_name)
+    except OSError as e:
+        print(f"Error opening file {file_name!r}: {e}")
+    else:
+        content = f.read()
+        print("---\n\n" + content, end="\n\n---\n")
+        f.close()
+        print(f"File {file_name!r} closed.")
+
 
 if __name__ == "__main__":
-	if (argc) == 1:
-		print("Usage: ft_ancient_text.py <file>")
+    if (len(sys.argv)) == 1:
+        print("Usage: ft_ancient_text.py <file>")
+    else:
+        archive_recovery()
