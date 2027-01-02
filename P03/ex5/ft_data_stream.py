@@ -24,8 +24,13 @@ def gen_event() -> Generator[tuple[str, str], None, None]:
         yield (rand_player, rand_action)
 
 
-def consume_event() -> None:
-    pass
+def consume_event(
+        events: list[tuple[str, str]]
+) -> Generator[tuple[str, str], None, None]:
+    while (events):
+        consumed = random.sample(events, 1)[0]
+        events.remove(consumed)
+        yield consumed
 
 
 if __name__ == "__main__":
@@ -37,5 +42,6 @@ if __name__ == "__main__":
     for _ in range(10):
         ten_events += [(next(events))]
     print(f"Built list of 10 events: {ten_events}")
-    # for ? in ?:
-    #     consume_event()
+    for consumed_event in consume_event(ten_events):
+        print(f"Got event from list: {consumed_event}")
+        print(f"Remains in list: {ten_events}")
